@@ -1,0 +1,16 @@
+//comando para crear estructura inicial con npx express-generator
+npx express-generator nameFile
+    -hacer npm i
+    -descargar devs
+
+//instalar sequelize cli
+npm install sequelize sequelize-cli pg pg-hstore
+
+//inicial cli
+npx sequelize-cli init
+
+//config el js with env
+//change el index models
+
+
+//!cuidado con los puertos en el docker y en el bin
