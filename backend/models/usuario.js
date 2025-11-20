@@ -1,0 +1,48 @@
+'use strict';
+const {
+  Model
+} = require('sequelize');
+module.exports = (sequelize, DataTypes) => {
+  class usuario extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      // define association here
+      usuario.hasMany(models.usuario_rol, { 
+        foreignKey: 'id_usuario',
+        as: 'roles'
+      });
+      usuario.hasMany(models.carrito, { 
+        foreignKey: 'id_usuario',
+        as: 'carritos'
+      });
+      usuario.hasMany(models.inventario_transaccion, { 
+        foreignKey: 'id_usuario',
+        as: 'transacciones'
+      });
+      usuario.hasMany(models.venta, { 
+        foreignKey: 'id_usuario',
+        as: 'ventas'
+      });
+      usuario.hasMany(models.factura, { 
+        foreignKey: 'id_usuario',
+        as: 'facturas'
+      });
+    }
+  }
+  usuario.init({
+    nombre_usuario: DataTypes.STRING,
+    correo: DataTypes.STRING,
+    password: DataTypes.STRING,
+    nombre: DataTypes.STRING,
+    telefono: DataTypes.STRING,
+    direccion: DataTypes.STRING
+  }, {
+    sequelize,
+    modelName: 'usuario',
+  });
+  return usuario;
+};
