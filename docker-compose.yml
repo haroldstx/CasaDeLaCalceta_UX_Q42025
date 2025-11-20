@@ -16,6 +16,8 @@ services:
     container_name: BaseDatosCalcetin
     env_file:
       - backend/.env
+    ports:
+      - "5435:5432"
     volumes:
       - db_data:/var/lib/postgresql
     healthcheck:
