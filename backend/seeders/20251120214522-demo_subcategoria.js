@@ -3,23 +3,16 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    /**
-     * Add seed commands here.
-     *
-     * Example:
-     * await queryInterface.bulkInsert('People', [{
-     *   name: 'John Doe',
-     *   isBetaMember: false
-     * }], {});
-    */
+    return queryInterface.bulkInsert('subcategoria', [
+      { id: 1, nombre_subcategoria: 'Invierno', createdAt: new Date(), updatedAt: new Date() },
+      { id: 2, nombre_subcategoria: 'Navidad', createdAt: new Date(), updatedAt: new Date() }
+      
+    ]);
   },
 
   async down (queryInterface, Sequelize) {
-    /**
-     * Add commands to revert seed here.
-     *
-     * Example:
-     * await queryInterface.bulkDelete('People', null, {});
-     */
+    return queryInterface.bulkDelete('subcategoria', {
+      nombre_subcategoria: ['Invierno','Navidad']
+    }, {});
   }
 };
