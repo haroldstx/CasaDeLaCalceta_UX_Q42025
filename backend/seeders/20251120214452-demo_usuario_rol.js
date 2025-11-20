@@ -4,8 +4,8 @@
 module.exports = {
   async up (queryInterface, Sequelize) {
     return queryInterface.bulkInsert('usuario_rols', [
-      { id_usuario: 1, id_rol: 1, createdAt: new Date(), updatedAt: new Date() }, // admin -> administrador
-      { id_usuario: 2, id_rol: 2, createdAt: new Date(), updatedAt: new Date() }  // cliente1 -> cliente
+      { id_usuario: 1, id_rol: 1, createdAt: new Date(), updatedAt: new Date() }, 
+      { id_usuario: 2, id_rol: 2, createdAt: new Date(), updatedAt: new Date() } 
     ]);
   },
 
