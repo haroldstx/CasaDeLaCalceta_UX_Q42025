@@ -3,23 +3,18 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    /**
-     * Add seed commands here.
-     *
-     * Example:
-     * await queryInterface.bulkInsert('People', [{
-     *   name: 'John Doe',
-     *   isBetaMember: false
-     * }], {});
-    */
+    return queryInterface.bulkInsert('usuario_rols', [
+      { id_usuario: 1, id_rol: 1, createdAt: new Date(), updatedAt: new Date() }, // admin -> administrador
+      { id_usuario: 2, id_rol: 2, createdAt: new Date(), updatedAt: new Date() }  // cliente1 -> cliente
+    ]);
   },
 
   async down (queryInterface, Sequelize) {
-    /**
-     * Add commands to revert seed here.
-     *
-     * Example:
-     * await queryInterface.bulkDelete('People', null, {});
-     */
+    return queryInterface.bulkDelete('usuario_rols', {
+      [Sequelize.Op.or]: [
+        { id_usuario: 1, id_rol: 1 },
+        { id_usuario: 2, id_rol: 2 }
+      ]
+    }, {});
   }
 };
