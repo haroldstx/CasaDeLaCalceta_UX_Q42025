@@ -7,7 +7,8 @@ var logger = require("morgan");
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
 var productsRouter = require("./routes/products");
-var categoryRoutes = require("./routes/categorias");
+var categoryRoutes = require("./routes/category");
+var subcategoryRoutes = require("./routes/subcategory");
 
 var app = express();
 
@@ -25,6 +26,7 @@ app.use("/", indexRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/products", productsRouter);
 app.use("/api/category", categoryRoutes);
+app.use("/api/subcategory", subcategoryRoutes);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
