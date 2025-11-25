@@ -23,12 +23,6 @@ const getCategoriaById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    if (typeof id !== "number") {
-      return res
-        .status(400)
-        .json({ status: "BAD REQUEST", message: "ID debe ser un numero" });
-    }
-
     if (!id) {
       return res
         .status(400)
@@ -54,12 +48,6 @@ const getCategoriaById = async (req, res) => {
 const editarNombreCategoria = async (req, res) => {
   const { id } = req.params;
   const { nombre } = req.body;
-
-  if (typeof id !== "number") {
-    return res
-      .status(400)
-      .json({ status: "BAD REQUEST", message: "ID debe ser un numero" });
-  }
 
   if (!id || !nombre) {
     return res
@@ -94,11 +82,6 @@ const editarDescripcionCategoria = async (req, res) => {
   const { id } = req.params;
   const { descripcion } = req.body;
 
-  if (typeof id !== "number") {
-    return res
-      .status(400)
-      .json({ status: "BAD REQUEST", message: "ID debe ser un numero" });
-  }
   if (!id || !descripcion) {
     return res
       .status(400)
