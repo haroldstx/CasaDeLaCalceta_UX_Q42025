@@ -11,7 +11,7 @@ var categoryRoutes = require("./routes/category");
 var subcategoryRoutes = require("./routes/subcategory");
 var inventarioRoutes = require("./routes/inventario_transaccion");
 var alertaRoutes = require("./routes/alerta_stock");
-
+var facturaRouter = require("./routes/factura");
 
 var app = express();
 
@@ -32,6 +32,7 @@ app.use("/api/category", categoryRoutes);
 app.use("/api/subcategory", subcategoryRoutes);
 app.use("/api/inventario", inventarioRoutes);
 app.use("/api/alerta_stock", alertaRoutes);
+app.use("/api/factura", facturaRouter);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
