@@ -5,8 +5,9 @@ const {
   DB_PASSWORD,
   DB_DATABASE,
   DB_HOST,
-  POSTGRES_PORT,
+  PORT,
   DB_DIALECT,
+  POSTGRES_PORT
 } = process.env;
 
 module.exports = {
@@ -16,20 +17,20 @@ module.exports = {
     database: DB_DATABASE,
     host: DB_HOST,
     port: POSTGRES_PORT,
-    dialect: DB_DIALECT,
+    dialect: DB_DIALECT
   },
   test: {
     username: DB_USERNAME,
     password: DB_PASSWORD,
     database: DB_DATABASE,
     host: DB_HOST,
-    dialect: DB_DIALECT,
+    dialect: DB_DIALECT
   },
   production: {
     username: DB_USERNAME,
     password: DB_PASSWORD,
     database: DB_DATABASE,
     host: DB_HOST,
-    dialect: DB_DIALECT,
+    dialect: DB_DIALECT
   },
 };
