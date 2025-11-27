@@ -1,7 +1,7 @@
 //end points for users
 const e = require("express");
 const { usuario } = require("../models");
-const usuario = require("../models/usuario");
+//const usuario = require("../models/usuario");
 
 const getAllUsers = async (req, res) => {
   try {

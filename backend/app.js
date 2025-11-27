@@ -9,6 +9,9 @@ var usersRouter = require("./routes/users");
 var productsRouter = require("./routes/products");
 var categoryRoutes = require("./routes/category");
 var subcategoryRoutes = require("./routes/subcategory");
+var inventarioRoutes = require("./routes/inventario_transaccion");
+
+
 
 var app = express();
 
@@ -27,6 +30,7 @@ app.use("/api/users", usersRouter);
 app.use("/api/products", productsRouter);
 app.use("/api/category", categoryRoutes);
 app.use("/api/subcategory", subcategoryRoutes);
+app.use("/api/inventario", inventarioRoutes);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
