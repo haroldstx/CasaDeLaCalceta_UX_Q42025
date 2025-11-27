@@ -14,6 +14,9 @@ var saleDetailRoutes = require("./routes/sale_detail");
 var cartRoutes = require("./routes/cart");
 var cartDetailRoutes = require("./routes/cart_detail");
 
+var swaggerJsDocs = require("swagger-jsdoc");
+var swaggerUI = require("swagger-ui-express");
+
 var app = express();
 
 // view engine setup
