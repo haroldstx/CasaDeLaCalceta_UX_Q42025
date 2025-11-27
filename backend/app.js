@@ -12,6 +12,13 @@ var subcategoryRoutes = require("./routes/subcategory");
 var inventarioRoutes = require("./routes/inventario_transaccion");
 var alertaRoutes = require("./routes/alerta_stock");
 var facturaRouter = require("./routes/factura");
+var saleRoutes = require("./routes/sale");
+var saleDetailRoutes = require("./routes/sale_detail");
+var cartRoutes = require("./routes/cart");
+var cartDetailRoutes = require("./routes/cart_detail");
+
+var swaggerJsDocs = require("swagger-jsdoc");
+var swaggerUI = require("swagger-ui-express");
 
 var app = express();
 
@@ -30,9 +37,10 @@ app.use("/api/users", usersRouter);
 app.use("/api/products", productsRouter);
 app.use("/api/category", categoryRoutes);
 app.use("/api/subcategory", subcategoryRoutes);
-app.use("/api/inventario", inventarioRoutes);
-app.use("/api/alerta_stock", alertaRoutes);
-app.use("/api/factura", facturaRouter);
+app.use("/api/sales", saleRoutes);
+app.use("/api/sale-details", saleDetailRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/cart-details", cartDetailRoutes);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
