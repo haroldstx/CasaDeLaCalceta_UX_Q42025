@@ -1,10 +1,11 @@
 require("dotenv").config();
 
 const {
-  DB_HOST,
   DB_USERNAME,
   DB_PASSWORD,
   DB_DATABASE,
+  DB_HOST,
+  POSTGRES_PORT,
   DB_DIALECT,
 } = process.env;
 
@@ -14,6 +15,7 @@ module.exports = {
     password: DB_PASSWORD,
     database: DB_DATABASE,
     host: DB_HOST,
+    port: POSTGRES_PORT,
     dialect: DB_DIALECT,
   },
   test: {
