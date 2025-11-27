@@ -10,6 +10,9 @@ var productsRouter = require("./routes/products");
 var categoryRoutes = require("./routes/category");
 var subcategoryRoutes = require("./routes/subcategory");
 
+var swaggerJsDocs = require("swagger-jsdoc");
+var swaggerUI = require("swagger-ui-express");
+
 var app = express();
 
 // view engine setup

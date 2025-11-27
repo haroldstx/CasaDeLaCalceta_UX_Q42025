@@ -1,8 +1,9 @@
-const { productos } = require("../models");
+const { producto } = require("../models");
 
 const getAllProductos = async (req, res) => {
   try {
-    const products = await productos.findAll();
+    const products = await producto.findAll();
+    console.log(products);
 
     if (products.length === 0) {
       return res.status(400).json({
@@ -29,14 +30,14 @@ const getProductById = async (req, res) => {
         .json({ status: "BAD REQUEST", message: "Dato vacio" });
     }
 
-    const producto = await productos.findByPk(id);
+    const productoEncontrado = await producto.findByPk(id);
 
-    if (!producto) {
+    if (!productoEncontrado) {
       return res
         .status(404)
         .json({ status: "NOT FOUND", message: "Producto no encontrado" });
     } else {
-      return res.status(200).json({ status: "OK", data: producto });
+      return res.status(200).json({ status: "OK", data: productoEncontrado });
     }
   } catch (error) {
     res
@@ -54,14 +55,14 @@ const DeshabilitarProducto = async (req, res) => {
       .json({ status: "BAD REQUEST", message: "Dato vacio" });
   }
   try {
-    const producto = await productos.findByPk(id);
-    if (!producto) {
+    const productoEncontrado = await producto.findByPk(id);
+    if (!productoEncontrado) {
       return res
         .status(404)
         .json({ status: "NOT FOUND", message: "Producto no encontrado" });
     } else {
-      producto.activo = false;
-      await producto.save();
+      productoEncontrado.activo = false;
+      await productoEncontrado.save();
       return res
         .status(200)
         .json({ status: "OK", message: "Producto deshabilitado exitosamente" });
@@ -80,14 +81,14 @@ const HabilitarProducto = async (req, res) => {
       .json({ status: "BAD REQUEST", message: "Dato vacio" });
   }
   try {
-    const producto = await productos.findByPk(id);
-    if (!producto) {
+    const productoEncontrado = await producto.findByPk(id);
+    if (!productoEncontrado) {
       return res
         .status(404)
         .json({ status: "NOT FOUND", message: "Producto no encontrado" });
     } else {
-      producto.activo = true;
-      await producto.save();
+      productoEncontrado.activo = true;
+      await productoEncontrado.save();
       return res
         .status(200)
         .json({ status: "OK", message: "Producto habilitado exitosamente" });
@@ -106,7 +107,7 @@ const CreateProducto = async (req, res) => {
   }
 
   try {
-    const Newproducto = await productos.create(req.body);
+    const Newproducto = await producto.create(req.body);
     if (!Newproducto) {
       return res.status(400).json({
         status: "BAD REQUEST",

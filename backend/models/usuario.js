@@ -1,7 +1,5 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class usuario extends Model {
     /**
@@ -11,38 +9,42 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      usuario.hasMany(models.usuario_rol, { 
-        foreignKey: 'id_usuario',
-        as: 'roles'
+      usuario.hasMany(models.usuario_rol, {
+        foreignKey: "id_usuario",
+        as: "roles",
       });
-      usuario.hasMany(models.carrito, { 
-        foreignKey: 'id_usuario',
-        as: 'carritos'
+      usuario.hasMany(models.carrito, {
+        foreignKey: "id_usuario",
+        as: "carritos",
       });
-      usuario.hasMany(models.inventario_transaccion, { 
-        foreignKey: 'id_usuario',
-        as: 'transacciones'
+      usuario.hasMany(models.inventario_transaccion, {
+        foreignKey: "id_usuario",
+        as: "transacciones",
       });
-      usuario.hasMany(models.venta, { 
-        foreignKey: 'id_usuario',
-        as: 'ventas'
+      usuario.hasMany(models.venta, {
+        foreignKey: "id_usuario",
+        as: "ventas",
       });
-      usuario.hasMany(models.factura, { 
-        foreignKey: 'id_usuario',
-        as: 'facturas'
+      usuario.hasMany(models.factura, {
+        foreignKey: "id_usuario",
+        as: "facturas",
       });
     }
   }
-  usuario.init({
-    nombre_usuario: DataTypes.STRING,
-    correo: DataTypes.STRING,
-    password: DataTypes.STRING,
-    nombre: DataTypes.STRING,
-    telefono: DataTypes.STRING,
-    direccion: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'usuario',
-  });
+  usuario.init(
+    {
+      nombre_usuario: DataTypes.STRING,
+      correo: DataTypes.STRING,
+      password: DataTypes.STRING,
+      nombre: DataTypes.STRING,
+      telefono: DataTypes.STRING,
+      direccion: DataTypes.STRING,
+      Habilitado: DataTypes.BOOLEAN,
+    },
+    {
+      sequelize,
+      modelName: "usuario",
+    }
+  );
   return usuario;
 };
