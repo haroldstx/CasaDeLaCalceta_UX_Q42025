@@ -9,6 +9,8 @@ var usersRouter = require("./routes/users");
 var productsRouter = require("./routes/products");
 var categoryRoutes = require("./routes/category");
 var subcategoryRoutes = require("./routes/subcategory");
+var saleRoutes = require("./routes/sale");
+var saleDetailRoutes = require("./routes/sale_detail");
 var cartRoutes = require("./routes/cart");
 var cartDetailRoutes = require("./routes/cart_detail");
 
