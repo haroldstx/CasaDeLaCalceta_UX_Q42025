@@ -47,20 +47,6 @@ const createAlerta = async (req, res) => {
   }
 };
 
-const updateAlerta = async (req, res) => {
-  const { id } = req.params;
-  try {
-    const alerta = await alerta_stock.findByPk(id);
-    if (!alerta) return res.status(404).json({ message: "Alerta no encontrada" });
-
-    await alerta.update(req.body);
-    res.status(200).json({ message: "Alerta actualizada", alerta });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-
 const checkAlerta = async (req, res) => {
   const { id } = req.params;
   try {
@@ -75,24 +61,11 @@ const checkAlerta = async (req, res) => {
   }
 };
 
-const deleteAlerta = async (req, res) => {
-  const { id } = req.params;
-  try {
-    const alerta = await alerta_stock.findByPk(id);
-    if (!alerta) return res.status(404).json({ message: "Alerta no encontrada" });
 
-    await alerta.destroy();
-    res.status(200).json({ message: "Alerta eliminada" });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
 
 module.exports = {
   getAllAlertas,
   getAlertaById,
   createAlerta,
-  updateAlerta,
   checkAlerta,
-  deleteAlerta,
 };
