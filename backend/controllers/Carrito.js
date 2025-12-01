@@ -1,16 +1,30 @@
-const { carrito, carrito_detalle } = require("../models");
+const { carrito, carrito_detalle, usuario } = require("../models");
 
 // Obtener el carrito de un usuario
-exports.getCarritoByUser = async (req, res) => {
+const getCarritoByUser = async (req, res) => {
   try {
     const { id_usuario } = req.params;
 
+    // Validar que envíen el parámetro
+    if (!id_usuario) {
+      return res.status(400).json({ message: "Falta el id_usuario" });
+    }
+
+    // Validar que el usuario exista
+    const user = await usuario.findByPk(id_usuario);
+    if (!user) {
+      return res.status(404).json({ message: "El usuario no existe" });
+    }
+
+    // Buscar su carrito
     const cart = await carrito.findOne({
       where: { id_usuario },
-      include: [{ model: carrito_detalle }]
+      include: [{ model: carrito_detalle, as: "carrito_detalle" }],
     });
 
-    if (!cart) return res.status(404).json({ message: "El usuario no tiene carrito" });
+    if (!cart) {
+      return res.status(404).json({ message: "El usuario no tiene carrito" });
+    }
 
     res.json(cart);
   } catch (error) {
@@ -19,26 +33,55 @@ exports.getCarritoByUser = async (req, res) => {
 };
 
 // Crear carrito para un usuario
-exports.createCarrito = async (req, res) => {
+const createCarrito = async (req, res) => {
   try {
     const { id_usuario } = req.body;
 
-    const existing = await carrito.findOne({ where: { id_usuario } });
-    if (existing) return res.status(400).json({ message: "El usuario ya tiene un carrito" });
+    if (!id_usuario) {
+      return res.status(400).json({ message: "Debe enviar el id_usuario" });
+    }
 
-    const newCart = await carrito.create({ id_usuario, estado: "activo" });
+    // Validar que el usuario exista
+    const user = await usuario.findByPk(id_usuario);
+    if (!user) {
+      return res.status(404).json({ message: "El usuario no existe" });
+    }
+
+    // Validar si ya tiene carrito
+    const existing = await carrito.findOne({ where: { id_usuario } });
+    if (existing) {
+      return res.status(400).json({ message: "El usuario ya tiene un carrito" });
+    }
+
+    // Crear carrito
+    const newCart = await carrito.create({
+      id_usuario,
+      estado: "activo",
+    });
 
     res.status(201).json(newCart);
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
 
 // Vaciar carrito
-exports.clearCarrito = async (req, res) => {
+const clearCarrito = async (req, res) => {
   try {
     const { id_carrito } = req.params;
 
+    if (!id_carrito) {
+      return res.status(400).json({ message: "Debe enviar id_carrito" });
+    }
+
+    // Validar carrito existente
+    const cart = await carrito.findByPk(id_carrito);
+    if (!cart) {
+      return res.status(404).json({ message: "Carrito no encontrado" });
+    }
+
+    // Borrar detalles
     await carrito_detalle.destroy({ where: { id_carrito } });
 
     res.json({ message: "Carrito vaciado correctamente" });
@@ -47,13 +90,23 @@ exports.clearCarrito = async (req, res) => {
   }
 };
 
-// Eliminar (desactivar) carrito
-exports.disableCarrito = async (req, res) => {
+// Desactivar carrito
+const disableCarrito = async (req, res) => {
   try {
     const { id_carrito } = req.params;
 
+    if (!id_carrito) {
+      return res.status(400).json({ message: "Debe enviar id_carrito" });
+    }
+
     const cart = await carrito.findByPk(id_carrito);
-    if (!cart) return res.status(404).json({ message: "Carrito no encontrado" });
+    if (!cart) {
+      return res.status(404).json({ message: "Carrito no encontrado" });
+    }
+
+    if (cart.estado === "inactivo") {
+      return res.status(400).json({ message: "El carrito ya está inactivo" });
+    }
 
     cart.estado = "inactivo";
     await cart.save();
@@ -65,9 +118,8 @@ exports.disableCarrito = async (req, res) => {
 };
 
 module.exports = {
-    getCarritoByUser,
-    createCarrito,
-    clearCarrito,
-    disableCarrito
+  getCarritoByUser,
+  createCarrito,
+  clearCarrito,
+  disableCarrito,
 };
-

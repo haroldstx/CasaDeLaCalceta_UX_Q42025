@@ -3,15 +3,17 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class carrito extends Model {
-   
-    static associate(models) {
-      carrito.belongsTo(models.usuario, { 
-        foreignKey: 'id_usuario',
-        as: 'usuario'
-      });
-    }
-  }
+  const carrito = sequelize.define("Carrito", {
+    id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+    id_usuario: { type: DataTypes.INTEGER }
+  });
+
+  carrito.associate = (models) => {
+    carrito.hasMany(models.carrito_detalle, {
+      foreignKey: "id_carrito",
+      as: "carrito_detalle"
+    });
+  };
   carrito.init({
     estado: DataTypes.STRING,
     id_usuario: DataTypes.INTEGER
