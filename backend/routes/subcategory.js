@@ -1,3 +1,58 @@
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Subcategoria:
+ *       type: object
+ *       required:
+ *         - id
+ *         - id_categoria
+ *         - nombre_subcategoria
+ *       properties:
+ *         id:
+ *           type: integer
+ *           description: ID autogenerado de la subcategoría
+ *         id_categoria:
+ *           type: integer
+ *           description: ID de la categoría a la que pertenece
+ *         nombre_subcategoria:
+ *           type: string
+ *           description: Nombre de la subcategoría
+ */
+
+/**
+ * @swagger
+ * tags:
+ *   - name: Subcategorias
+ *     description: Endpoints de gestión de subcategorías
+ */
+
+/**
+ * @swagger
+ * /subcategorias:
+ *   get:
+ *     summary: Obtener todas las subcategorías
+ *     tags: [Subcategorias]
+ *     responses:
+ *       200:
+ *         description: Lista de todas las subcategorías
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Subcategoria'
+ *       400:
+ *         description: No existen subcategorías en la base de datos
+ *       500:
+ *         description: Error interno del servidor
+ */
+
 const router = require("express").Router();
 const {
   getAllSubcategorias,
