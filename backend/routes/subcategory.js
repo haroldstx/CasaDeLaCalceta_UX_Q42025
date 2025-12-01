@@ -131,6 +131,56 @@
  *         description: Error interno del servidor
  */
 
+/**
+ * @swagger
+ * /categorias/{id_categoria}/subcategorias:
+ *   post:
+ *     summary: Crear una nueva subcategoría dentro de una categoría
+ *     tags: [Subcategorias]
+ *     parameters:
+ *       - in: path
+ *         name: id_categoria
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID de la categoría
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               id_subcategoria:
+ *                 type: integer
+ *                 description: ID manual de la subcategoría (opcional según tu modelo)
+ *               nombre_subcategoria:
+ *                 type: string
+ *                 description: Nombre de la nueva subcategoría
+ *             required:
+ *               - nombre_subcategoria
+ *     responses:
+ *       201:
+ *         description: Subcategoría creada exitosamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 data:
+ *                   $ref: '#/components/schemas/Subcategoria'
+ *       400:
+ *         description: Datos faltantes
+ *       404:
+ *         description: La categoría no existe
+ *       409:
+ *         description: La subcategoría ya existe
+ *       500:
+ *         description: Error interno del servidor
+ */
+
 const router = require("express").Router();
 const {
   getAllSubcategorias,
