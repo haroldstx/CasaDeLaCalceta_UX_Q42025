@@ -53,6 +53,39 @@
  *         description: Error interno del servidor
  */
 
+/**
+ * @swagger
+ * /subcategorias/{id}:
+ *   get:
+ *     summary: Obtener una subcategoría por ID
+ *     tags: [Subcategorias]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID de la subcategoría
+ *     responses:
+ *       200:
+ *         description: Subcategoría encontrada
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 data:
+ *                   $ref: '#/components/schemas/Subcategoria'
+ *       400:
+ *         description: ID vacío o inválido
+ *       404:
+ *         description: Subcategoría no encontrada
+ *       500:
+ *         description: Error interno del servidor
+ */
+
 const router = require("express").Router();
 const {
   getAllSubcategorias,
