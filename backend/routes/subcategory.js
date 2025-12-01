@@ -181,6 +181,30 @@
  *         description: Error interno del servidor
  */
 
+/**
+ * @swagger
+ * /subcategorias/{id}:
+ *   delete:
+ *     summary: Eliminar una subcategoría por ID
+ *     tags: [Subcategorias]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID de la subcategoría a eliminar
+ *     responses:
+ *       200:
+ *         description: Subcategoría eliminada exitosamente
+ *       400:
+ *         description: ID vacío o inválido
+ *       404:
+ *         description: Subcategoría no encontrada
+ *       500:
+ *         description: Error interno del servidor
+ */
+
 const router = require("express").Router();
 const {
   getAllSubcategorias,
