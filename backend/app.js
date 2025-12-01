@@ -37,6 +37,8 @@ app.use("/api/category", categoryRoutes);
 app.use("/api/subcategory", subcategoryRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/cart-details", cartDetailRoutes);
+app.use("/api/sale", saleRoutes);
+app.use("/api/sale-details", saleDetailRoutes);
 
 
 // catch 404 and forward to error handler

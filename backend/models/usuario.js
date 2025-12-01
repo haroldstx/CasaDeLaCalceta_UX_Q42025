@@ -22,8 +22,12 @@ module.exports = (sequelize, DataTypes) => {
         as: "transacciones",
       });
       usuario.hasMany(models.venta, {
-        foreignKey: "id_usuario",
-        as: "ventas",
+        foreignKey: "id_cliente",
+        as: "compras",
+      });
+      usuario.hasMany(models.venta, {
+        foreignKey: "id_empleado",
+        as: "ventas_realizadas",
       });
       usuario.hasMany(models.factura, {
         foreignKey: "id_usuario",

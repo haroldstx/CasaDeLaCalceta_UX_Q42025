@@ -5,7 +5,7 @@ const {
   createCarrito,
   clearCarrito,
   disableCarrito
-} = require("../controllers/carrito");
+} = require("../controllers/Carrito");
 
 
 router.get("/usuario/:id_usuario", getCarritoByUser);
