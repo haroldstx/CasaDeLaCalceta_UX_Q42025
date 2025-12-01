@@ -7,10 +7,10 @@ var {
   CreateProducto,
 } = require("../controllers/Productos");
 
-router.get("/getAll", getAllProductos);
-router.get("/:id", getProductById);
-router.patch("/deshabilitar/:id", DeshabilitarProducto);
-router.patch("/habilitar/:id", HabilitarProducto);
-router.post("/", CreateProducto);
+router.get("/getAll", getAllProductos); //!Ready
+router.get("/:id", getProductById); //!Ready
+router.patch("/deshabilitar/:id", DeshabilitarProducto); //!Ready
+router.patch("/habilitar/:id", HabilitarProducto); //!Ready
+router.post("/", CreateProducto); //!Ready
 
 module.exports = router;
