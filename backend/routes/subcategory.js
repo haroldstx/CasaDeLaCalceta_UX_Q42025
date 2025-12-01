@@ -86,6 +86,51 @@
  *         description: Error interno del servidor
  */
 
+/**
+ * @swagger
+ * /subcategorias/{id}:
+ *   patch:
+ *     summary: Editar el nombre de una subcategoría
+ *     tags: [Subcategorias]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID de la subcategoría a editar
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               nombre_subcategoria:
+ *                 type: string
+ *                 description: Nuevo nombre de la subcategoría
+ *             required:
+ *               - nombre_subcategoria
+ *     responses:
+ *       200:
+ *         description: Subcategoría actualizada con éxito
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 data:
+ *                   $ref: '#/components/schemas/Subcategoria'
+ *       400:
+ *         description: Datos vacíos o inválidos
+ *       404:
+ *         description: Subcategoría no encontrada
+ *       500:
+ *         description: Error interno del servidor
+ */
+
 const router = require("express").Router();
 const {
   getAllSubcategorias,
