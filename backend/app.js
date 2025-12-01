@@ -40,6 +40,29 @@ app.use("/api/cart-details", cartDetailRoutes);
 app.use("/api/sale", saleRoutes);
 app.use("/api/sale-details", saleDetailRoutes);
 
+var swaggerJsDocs = require("swagger-jsdoc");
+var swaggerUI = require("swagger-ui-express");
+
+//config para swagger
+const swaggerOptions = {
+  swaggerDefinition: {
+    openapi: "3.0.3",
+    info: {
+      title: "API Casa de La Calceta ",
+      version: "1.0.0",
+      description: "API para una tienda en línea",
+    },
+    servers: [
+      {
+        url: "http://localhost:3002/api-docs",
+      },
+    ],
+  },
+  apis: ["./routes/*.js"],
+};
+
+const swaggerDocs = swaggerJsDocs(swaggerOptions);
+app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocs));
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {

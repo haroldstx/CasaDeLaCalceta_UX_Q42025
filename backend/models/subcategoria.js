@@ -1,7 +1,5 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class subcategoria extends Model {
     /**
@@ -13,11 +11,16 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  subcategoria.init({
-    nombre_subcategoria: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'subcategoria',
-  });
+  subcategoria.init(
+    {
+      nombre_subcategoria: DataTypes.STRING,
+      id_categoria: DataTypes.INTEGER,
+    },
+
+    {
+      sequelize,
+      modelName: "subcategoria",
+    }
+  );
   return subcategoria;
 };

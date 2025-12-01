@@ -76,7 +76,31 @@ const editarNombreDelaSubCategoria = async (req, res) => {
 
 const createSubcategoria = async (req, res) => {
   try {
-    const { id_categoria, nombre_subcategoria } = req.body;
+    const { id_categoria } = req.params;
+
+    console.log("params:", req.params);
+
+    const { id_subcategoria, nombre_subcategoria } = req.body;
+
+    const idCategoriaExist = await categoria.findByPk(id_categoria);
+
+    console.log(id_categoria);
+
+    if (!idCategoriaExist) {
+      return res.status(404).json({
+        status: "NOT FOUND",
+        message: "La categoria no existe o no encontrada",
+      });
+    }
+
+    const idSubcategoriaExist = await subcategoria.findByPk(id_subcategoria);
+    if (idSubcategoriaExist) {
+      return res.status(404).json({
+        status: "NOT FOUND",
+        message:
+          "La subcategoria existe, no se puede crear otra con el mismo ID",
+      });
+    }
 
     if (!nombre_subcategoria) {
       return res.status(400).json({
@@ -87,9 +111,7 @@ const createSubcategoria = async (req, res) => {
 
     const SubcategoriaExist = await subcategoria.findOne({
       where: {
-        [subcategoria.or]: {
-          nombre_subcategoria: nombre_subcategoria,
-        },
+        nombre_subcategoria: nombre_subcategoria,
       },
     });
 
@@ -100,21 +122,13 @@ const createSubcategoria = async (req, res) => {
       });
     }
 
-    const CategoriaExist = await categoria.findByPk(id_categoria);
-
-    if (!CategoriaExist) {
-      return res.status(404).json({
-        status: "NOT FOUND",
-        message: "Categoria no existe o no encontrada",
-      });
-    }
-
     const newSubcategoria = await subcategoria.create({
-      nombre_subcategoria,
       id_categoria,
+      nombre_subcategoria,
     });
     return res.status(201).json({ status: "CREATED", data: newSubcategoria });
   } catch (error) {
+    console.error("Error creating subcategoria:", error);
     res
       .status(500)
       .json({ message: "Error internal Server :c", error: error.message });
