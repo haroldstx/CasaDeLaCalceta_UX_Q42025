@@ -36,42 +36,9 @@ const createTransaccion = async (req, res) => {
   }
 };
 
-const updateTransaccion = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const transaccion = await inventario_transaccion.findByPk(id);
-
-    if (!transaccion)
-      return res.status(404).json({ message: "Transacción no encontrada" });
-
-    await transaccion.update(req.body);
-    res.status(200).json({ message: "Actualizado correctamente", transaccion });
-
-  } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
-  }
-};
-
-const deleteTransaccion = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const transaccion = await inventario_transaccion.findByPk(id);
-
-    if (!transaccion)
-      return res.status(404).json({ message: "Transacción no encontrada" });
-
-    await transaccion.destroy();
-    res.status(200).json({ message: "Transacción eliminada" });
-
-  } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
-  }
-};
 
 module.exports = {
   getAllTransacciones,
   getTransaccionById,
   createTransaccion,
-  updateTransaccion,
-  deleteTransaccion,
 };
