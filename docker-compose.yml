@@ -3,7 +3,7 @@ services:
     build: ./backend
     container_name: backend
     ports:
-      - "3000:3000"
+      - "3003:3002"
     volumes:
       - ./backend:/app
     env_file:
