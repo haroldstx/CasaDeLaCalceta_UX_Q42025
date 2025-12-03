@@ -46,8 +46,6 @@ app.use("/api/inventario-transaccion", inventario_transaccionRouter);
 app.use("/api/factura", facturaRoutes);
 app.use("/api/alerta-stock", alertastockRoutes);
 
-var swaggerJsDocs = require("swagger-jsdoc");
-var swaggerUI = require("swagger-ui-express");
 
 //config para swagger
 const swaggerOptions = {
@@ -60,7 +58,7 @@ const swaggerOptions = {
     },
     servers: [
       {
-        url: "http://localhost:3002/api-docs",
+        url: "http://localhost:3002",
       },
     ],
   },
