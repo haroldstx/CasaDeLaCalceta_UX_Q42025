@@ -21,7 +21,7 @@ module.exports = (sequelize, DataTypes) => {
     id_producto: DataTypes.INTEGER,
     mensaje: DataTypes.STRING,
     nivel_stock: DataTypes.INTEGER,
-    fecha: DataTypes.STRING,
+    //fecha: DataTypes.STRING,
     checked: DataTypes.BOOLEAN
   }, {
     sequelize,

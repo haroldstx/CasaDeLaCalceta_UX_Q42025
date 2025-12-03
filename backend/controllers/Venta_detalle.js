@@ -1,4 +1,4 @@
-const { venta_detalle, venta, producto } = require("../models");
+const { venta_detalle, venta, producto, alerta_stock } = require("../models");
 const { up } = require("../seeders/20251120214328-demo_rol");
 
 // Crear detalle de venta
@@ -23,6 +23,15 @@ const createVentaDetalle = async (req, res) => {
     const productoExist = await producto.findByPk(id_producto);
     if (!productoExist) return res.status(404).json({ message: "Producto no encontrado" });
 
+    const stockActual = parseInt(productoExist.stock);
+
+    // Validar stock insuficiente
+    if (cantidad > stockActual) {
+      return res.status(400).json({
+        message: `Stock insuficiente. Stock actual: ${stockActual}, solicitado: ${cantidad}`
+      });
+    }
+
     // Crear detalle
     const detalle = await venta_detalle.create({
       id_venta,
@@ -31,6 +40,22 @@ const createVentaDetalle = async (req, res) => {
       precio_unitario,
       subtotal
     });
+
+    // Actualizar stock del producto
+    productoExist.stock -= cantidad;
+    await productoExist.save();
+
+    // Generar alerta automática
+    const STOCK_MINIMO = 3;
+    if (productoExist.stock <= STOCK_MINIMO) {
+      await alerta_stock.create({
+        id_producto: productoExist.id,
+        mensaje: `El producto ${productoExist.nombre} está en nivel crítico de stock`,
+        nivel_stock: productoExist.stock,
+        fecha: new Date(),
+        checked: false
+      });
+    }
 
     res.status(201).json(detalle);
   } catch (error) {
