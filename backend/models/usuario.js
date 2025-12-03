@@ -29,10 +29,12 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: "id_empleado",
         as: "ventas_realizadas",
       });
+      /*
       usuario.hasMany(models.factura, {
         foreignKey: "id_usuario",
         as: "facturas",
       });
+      */
     }
   }
   usuario.init(
