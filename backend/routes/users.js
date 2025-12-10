@@ -11,7 +11,7 @@
  *         - correo
  *         - password
  *         - carrera
- *         - Habilitado
+ *         - habilitado
  *       properties:
  *         id:
  *           type: integer
