@@ -1,5 +1,5 @@
 # Dockerfile for backend node
-FROM node:18-alpine  
+FROM node:latest
 
 WORKDIR /app
 COPY package*.json ./

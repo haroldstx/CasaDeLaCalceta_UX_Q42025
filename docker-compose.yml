@@ -3,7 +3,11 @@ services:
     build: ./backend
     container_name: backend
     ports:
+
+      - "3008:3000"
+
       - "3003:3002"
+
     volumes:
       - ./backend:/app
     env_file:
@@ -17,9 +21,10 @@ services:
     env_file:
       - backend/.env
     ports:
-      - "5435:5432"
+      - "5436:5432"
     volumes:
-      - db_data:/var/lib/postgresql
+      - db_data:/var/lib/postgresql/data
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U calcetin -d casadelacalceta_db"]
       interval: 30s
