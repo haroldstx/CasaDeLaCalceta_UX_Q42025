@@ -10,8 +10,16 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       id_venta: {
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "venta",
+          key: "id"
+        },
+        onUpdate: "CASCADE",
+        onDelete: "CASCADE"
       },
+
       numero_factura: {
         type: Sequelize.STRING
       },

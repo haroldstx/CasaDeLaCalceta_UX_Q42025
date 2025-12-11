@@ -19,11 +19,10 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: 'id_empleado',
         as: 'empleado'
       });
-      venta.belongsTo(models.metodo_pago, { 
-        foreignKey: 'id_metodo_pago',
-        as: 'metodo_pago'
+      venta.hasMany(models.venta_detalle, { 
+        foreignKey: 'id_venta',
+        as: 'detalles'
       });
-      
       venta.hasOne(models.factura, { 
         foreignKey: 'id_venta',
         as: 'factura'
@@ -33,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
   venta.init({
     id_cliente: DataTypes.INTEGER,
     id_empleado: DataTypes.INTEGER,
-    id_metodo_pago: DataTypes.INTEGER,
+    metodo_pago: DataTypes.STRING,
     comprobante_pago: DataTypes.STRING,
     estado_pago: DataTypes.STRING,
     total: DataTypes.DOUBLE

@@ -13,6 +13,9 @@ var saleRoutes = require("./routes/sale");
 var saleDetailRoutes = require("./routes/sale_detail");
 var cartRoutes = require("./routes/cart");
 var cartDetailRoutes = require("./routes/cart_detail");
+var inventario_transaccionRouter = require("./routes/inventario_transaccion");
+var facturaRoutes = require("./routes/factura");
+var alertastockRoutes = require("./routes/alerta_stock");
 
 var swaggerJsDocs = require("swagger-jsdoc");
 var swaggerUI = require("swagger-ui-express");
@@ -37,9 +40,12 @@ app.use("/api/category", categoryRoutes);
 app.use("/api/subcategory", subcategoryRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/cart-details", cartDetailRoutes);
+app.use("/api/sale", saleRoutes);
+app.use("/api/sale-details", saleDetailRoutes);
+app.use("/api/inventario-transaccion", inventario_transaccionRouter);
+app.use("/api/factura", facturaRoutes);
+app.use("/api/alerta-stock", alertastockRoutes);
 
-var swaggerJsDocs = require("swagger-jsdoc");
-var swaggerUI = require("swagger-ui-express");
 
 //config para swagger
 const swaggerOptions = {
@@ -52,7 +58,7 @@ const swaggerOptions = {
     },
     servers: [
       {
-        url: "http://localhost:3002/api-docs",
+        url: "http://localhost:3002",
       },
     ],
   },
