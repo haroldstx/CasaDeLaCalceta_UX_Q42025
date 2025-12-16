@@ -10,13 +10,16 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       id_cliente: {
-        type: Sequelize.INTEGER
-      },
+      type: Sequelize.INTEGER,
+      allowNull: false,
+    },
       id_empleado: {
-        type: Sequelize.INTEGER
-      },
-      id_metodo_pago: {
-        type: Sequelize.INTEGER
+      type: Sequelize.INTEGER,
+      allowNull: false,
+    } ,
+       metodo_pago: {
+        type: Sequelize.STRING,
+        allowNull: false
       },
       comprobante_pago: {
         type: Sequelize.STRING
