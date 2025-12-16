@@ -2,7 +2,15 @@ const { producto, producto_imagen } = require("../models");
 
 const getAllProductos = async (req, res) => {
   try {
-    const products = await producto.findAll();
+    const products = await producto.findAll({
+      include: [
+        {
+          model: producto_imagen,
+          as: "imagenes",
+          attributes: ["id", "imagen", "id_producto"],
+        },
+      ],
+    });
     console.log(products);
 
     if (products.length === 0) {
