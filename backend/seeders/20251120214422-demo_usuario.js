@@ -5,7 +5,6 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     return queryInterface.bulkInsert("usuarios", [
       {
-        id: 1,
         nombre_usuario: "admin",
         correo: "admin@casadelacalceta.test",
         password: "admin123",
@@ -17,7 +16,6 @@ module.exports = {
         updatedAt: new Date(),
       },
       {
-        id: 2,
         nombre_usuario: "cliente1",
         correo: "cliente1@casadelacalceta.test",
         password: "cliente123",
