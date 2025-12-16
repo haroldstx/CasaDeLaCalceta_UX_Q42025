@@ -35,28 +35,83 @@ const getUserById = async (req, res) => {
   }
 };
 
+const checkUserRole = async (req, res) => {
+  const { correo } = req.body;
+
+  if (!correo) {
+    return res.status(400).json({
+      status: "BAD REQUEST",
+      message: "Envie el correo del usuario a verificar",
+    });
+  }
+
+  try {
+    // Buscar usuario con sus roles
+    const user = await usuario.findOne({
+      where: { correo },
+      include: {
+        model: rol,
+        as: "roles",
+        attributes: ["nombre"],
+        through: { attributes: [] }, // ignorar tabla intermedia
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    // Extraer los nombres de los roles
+    const roleNames = user.roles.map((r) => r.nombre);
+
+    if (roleNames.includes("admin")) {
+      return res.json(roleNames);
+    } else if (roleNames.includes("cliente")) {
+      return res.json(roleNames);
+    } else {
+      return res.json(roleNames);
+    }
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Error interno del servidor" });
+  }
+};
+
 const createUser = async (req, res) => {
   try {
-    console.log(req.body);
+    console.log("este es el req, recibido: ", req.body);
+    const clienteRole = await rol.findOne({ where: { nombre: "cliente" } });
+    console.log("Rol encontrado:", clienteRole);
     if (Object.keys(req.body).length === 0) {
       return res.status(400).json({
         status: "JSON EMPTY",
         message: "Envie todos los datos requeridos",
       });
     }
+
+    const userExists = await usuario.findOne({
+      where: { correo: req.body.correo },
+    });
+    if (userExists) {
+      return res.status(409).json({
+        status: "CONFLICT",
+        message: "El correo ya esta registrado en la Base de datos",
+      });
+    }
     const newUser = await usuario.create(req.body);
+    await newUser.addRole(clienteRole.id);
     if (!newUser) {
       return res.status(400).json({
         status: "BAD REQUEST",
         error: "Valide la informacion enviada",
       });
     } else {
-      res
+      return res
         .status(201)
         .json({ message: "Usuario creado Exitosamente!", newUser });
     }
   } catch (error) {
-    res.status(500).json({ error: "Error Internal Server" });
+    return res.status(500).json({ error: "Error Internal Server" });
   }
 };
 
@@ -168,4 +223,5 @@ module.exports = {
   DeshabilitarUser,
   HabilitarUser,
   MakeLogin,
+  checkUserRole,
 };

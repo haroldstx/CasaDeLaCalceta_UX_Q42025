@@ -212,6 +212,7 @@ const {
   DeshabilitarUser,
   HabilitarUser,
   MakeLogin,
+  checkUserRole,
 } = require("../controllers/Usuarios");
 
 router.get("/getAll", getAllUsers);
@@ -220,6 +221,7 @@ router.post("/", createUser);
 router.patch("/deshabilitar/:id", DeshabilitarUser);
 router.patch("/habilitar/:id", HabilitarUser);
 router.post("/login", MakeLogin);
+router.post("/check-role", checkUserRole);
 
 /* GET users listing. */
 router.get("/", function (req, res, next) {
