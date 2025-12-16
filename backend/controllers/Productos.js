@@ -1,4 +1,4 @@
-const { producto } = require("../models");
+const { producto, producto_imagen } = require("../models");
 
 const getAllProductos = async (req, res) => {
   try {
@@ -30,7 +30,15 @@ const getProductById = async (req, res) => {
         .json({ status: "BAD REQUEST", message: "Dato vacio" });
     }
 
-    const productoEncontrado = await producto.findByPk(id);
+    const productoEncontrado = await producto.findByPk(id, {
+      include: [
+        {
+          model: producto_imagen,
+          as: "imagenes",
+          attributes: ["id", "imagen", "id_producto"],
+        },
+      ],
+    });
 
     if (!productoEncontrado) {
       return res
