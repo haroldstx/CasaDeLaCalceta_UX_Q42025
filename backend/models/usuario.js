@@ -9,10 +9,13 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      usuario.hasMany(models.usuario_rol, {
+      usuario.belongsToMany(models.rol, {
+        through: models.usuario_rol,
         foreignKey: "id_usuario",
+        otherKey: "id_rol",
         as: "roles",
       });
+
       usuario.hasMany(models.carrito, {
         foreignKey: "id_usuario",
         as: "carritos",

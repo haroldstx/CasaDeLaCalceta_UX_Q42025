@@ -1,6 +1,7 @@
 //end points for users
 const e = require("express");
-const { usuario } = require("../models");
+const { usuario, rol } = require("../models");
+const { Model } = require("sequelize");
 
 const getAllUsers = async (req, res) => {
   try {
@@ -128,10 +129,43 @@ const HabilitarUser = async (req, res) => {
   }
 };
 
+const MakeLogin = async (req, res) => {
+  const { correo, password } = req.body;
+
+  try {
+    if (!correo || !password) {
+      return res.status(400).json({
+        status: "BAD REQUEST",
+        message: "Envie email y password",
+      });
+    }
+
+    const user = await usuario.findOne({
+      where: { correo, password },
+      include: [
+        {
+          model: rol,
+          as: "roles",
+          attributes: ["nombre"],
+        },
+      ],
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(200).json({ message: "Login successful", user });
+  } catch (error) {
+    return res.status(500).json({ error: "Error Internal Server" });
+  }
+};
+
 module.exports = {
   getAllUsers,
   getUserById,
   createUser,
   DeshabilitarUser,
   HabilitarUser,
+  MakeLogin,
 };
