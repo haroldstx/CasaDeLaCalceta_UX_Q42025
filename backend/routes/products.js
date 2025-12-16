@@ -218,6 +218,7 @@
  */
 
 var router = require("express").Router();
+var upload = require("../middleware/uploads");
 var {
   getAllProductos,
   getProductById,
@@ -230,6 +231,7 @@ router.get("/getAll", getAllProductos); //!Ready
 router.get("/:id", getProductById); //!Ready
 router.patch("/deshabilitar/:id", DeshabilitarProducto); //!Ready
 router.patch("/habilitar/:id", HabilitarProducto); //!Ready
-router.post("/", CreateProducto); //!Ready
+
+router.post("/", upload.single("imagen"), CreateProducto); //!Ready
 
 module.exports = router;

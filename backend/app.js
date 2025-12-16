@@ -31,6 +31,7 @@ app.use(logger("dev"));
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use("/uploads", express.static(path.join(__dirname, "public/uploads")));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -47,7 +48,6 @@ app.use("/api/sale-details", saleDetailRoutes);
 app.use("/api/inventario-transaccion", inventario_transaccionRouter);
 app.use("/api/factura", facturaRoutes);
 app.use("/api/alerta-stock", alertastockRoutes);
-
 
 //config para swagger
 const swaggerOptions = {

@@ -5,7 +5,6 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     return queryInterface.bulkInsert("productos", [
       {
-        id: 1,
         nombre: "Calcetines Harry Potter",
         precio: 150,
         descripcion: "Calcetines temáticos",
@@ -18,7 +17,6 @@ module.exports = {
         updatedAt: new Date(),
       },
       {
-        id: 2,
         nombre: "Calcetines South Park",
         precio: 150,
         descripcion: "Calcetines temáticos",
@@ -31,7 +29,6 @@ module.exports = {
         updatedAt: new Date(),
       },
       {
-        id: 3,
         nombre: "Calcetines Snoopy",
         precio: 150,
         descripcion: "Calcetines temáticos",
@@ -44,7 +41,6 @@ module.exports = {
         updatedAt: new Date(),
       },
       {
-        id: 4,
         nombre: "Calcetines Grinch",
         precio: 150,
         descripcion: "Calcetines temáticos",

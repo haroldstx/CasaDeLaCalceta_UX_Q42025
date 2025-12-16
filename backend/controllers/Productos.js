@@ -107,24 +107,50 @@ const HabilitarProducto = async (req, res) => {
 };
 
 const CreateProducto = async (req, res) => {
-  if (Object.keys(req.body).length === 0) {
-    return res.status(400).json({
-      status: "JSON Vacio o incompleto",
-      message: "Envie todos los datos requeridos",
-    });
-  }
-
   try {
+    // 1. Validaciones básicas
+    // Nota: Con FormData (Multer), req.body puede parecer vacío si no envías campos de texto,
+    // pero validamos que existan datos o un archivo.
+    if (Object.keys(req.body).length === 0 && !req.file) {
+      return res.status(400).json({
+        status: "JSON Vacio o incompleto",
+        message: "Envie todos los datos requeridos",
+      });
+    }
+
+    // 2. Crear el Producto (Datos de texto: nombre, precio, etc.)
     const Newproducto = await producto.create(req.body);
+
     if (!Newproducto) {
       return res.status(400).json({
         status: "BAD REQUEST",
         message: "No se pudo crear el producto",
       });
     } else {
-      return res.status(201).json({ status: "CREATED", data: Newproducto });
+      // 3. Lógica de Imagen (Si Multer procesó un archivo correctamente)
+      if (req.file) {
+        // Construimos la URL relativa que se guardará en la BD
+        // Asumiendo que guardaste en 'public/uploads/productos'
+        const urlImagen = `public/uploads/productos/${req.file.filename}`;
+
+        // Insertamos en la tabla relacionada 'producto_imagenes'
+        await producto_imagen.create({
+          imagen: urlImagen, // La URL generada
+          id_producto: Newproducto.id, // La Foreign Key del producto recién creado
+        });
+      }
+
+      // 4. Responder al cliente
+      // Opcional: Puedes buscar el producto de nuevo con sus imagenes para devolverlo completo
+      // O simplemente devolver el producto creado.
+      return res.status(201).json({
+        status: "CREATED",
+        message: "Producto creado con éxito",
+        data: Newproducto,
+      });
     }
   } catch (error) {
+    console.error(error);
     res.status(500).json({ error: "Error Internal Server" });
   }
 };
