@@ -80,7 +80,7 @@ const createSubcategoria = async (req, res) => {
 
     console.log("params:", req.params);
 
-    const { id_subcategoria, nombre_subcategoria } = req.body;
+    const { nombre_subcategoria } = req.body;
 
     const idCategoriaExist = await categoria.findByPk(id_categoria);
 
@@ -93,7 +93,9 @@ const createSubcategoria = async (req, res) => {
       });
     }
 
-    const idSubcategoriaExist = await subcategoria.findByPk(id_subcategoria);
+    const idSubcategoriaExist = await subcategoria.findOne({
+      where: { nombre_subcategoria },
+    });
     if (idSubcategoriaExist) {
       return res.status(404).json({
         status: "NOT FOUND",
